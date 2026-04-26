@@ -1,0 +1,16 @@
+{
+  "name": "hermes-airways",
+  "label": "Hermes Airways",
+  "description": "Physical aircraft cockpit instrument panel with 6-pack layout, yoke, annunciators",
+  "icon": "Globe",
+  "version": "2.0.0",
+  "tab": {
+    "path": "/hermes-airways",
+    "override": "/",
+    "position": "end",
+    "hidden": true
+  },
+  "slots": ["sidebar", "header-left", "footer-right"],
+  "entry": "dist/index.js",
+  "css": "dist/style.css"
+}

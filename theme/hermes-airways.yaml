@@ -1,0 +1,394 @@
+name: hermes-airways
+label: Hermes Airways
+description: "Physical aircraft cockpit instrument panel"
+
+palette:
+  background:
+    hex: "#06080c"
+    alpha: 1.0
+  midground:
+    hex: "#b8a88a"
+    alpha: 1.0
+  foreground:
+    hex: "#ffffff"
+    alpha: 0.06
+  warmGlow: "rgba(160, 130, 50, 0.08)"
+  noiseOpacity: 0.45
+
+typography:
+  fontSans: '"Saira", system-ui, sans-serif'
+  fontMono: '"Share Tech Mono", ui-monospace, monospace'
+  fontDisplay: '"Saira", sans-serif'
+  fontUrl: "https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+  baseSize: "12px"
+  lineHeight: "1.35"
+  letterSpacing: "0.02em"
+
+layout:
+  radius: "0.08rem"
+  density: compact
+
+layoutVariant: cockpit
+
+assets:
+  bg: "none"
+
+componentStyles:
+  card:
+    background: "linear-gradient(160deg, rgba(30,32,38,0.96) 0%, rgba(18,20,26,0.98) 100%)"
+    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.4)"
+  header:
+    background: "linear-gradient(180deg, rgba(22,24,30,0.98) 0%, rgba(12,14,20,0.96) 100%)"
+    boxShadow: "0 1px 0 rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03)"
+  tab:
+    clipPath: "none"
+  sidebar:
+    background: "linear-gradient(180deg, rgba(16,18,24,0.98) 0%, rgba(10,12,18,0.98) 100%)"
+    boxShadow: "inset -1px 0 0 rgba(0,0,0,0.4)"
+  backdrop:
+    background: "#06080c"
+  footer:
+    background: "transparent"
+  badge:
+    background: "rgba(160,130,50,0.1)"
+    boxShadow: "inset 0 0 0 1px rgba(160,130,50,0.18)"
+  page:
+    background: "transparent"
+
+colorOverrides:
+  primary: "#a88835"
+  primaryForeground: "#06080c"
+  accent: "#b89840"
+  ring: "#a88835"
+  destructive: "#9a3030"
+  destructiveForeground: "#e0d8c8"
+  success: "#387848"
+  warning: "#886020"
+  border: "rgba(100,90,75,0.12)"
+  muted: "rgba(100,90,75,0.08)"
+  mutedForeground: "rgba(160,150,130,0.4)"
+
+customCSS: |
+  /* === HERMES AIRWAYS — Real Cockpit Instrument Panel === */
+
+  body {
+    background-color: #06080c !important;
+  }
+
+  /* Remove all blank space from page */
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  [class*="Page"],
+  .hermes-page {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* --- Cockpit glare shield (top bar) --- */
+  header,
+  [class*="header"] {
+    background:
+      linear-gradient(180deg,
+        rgba(45,47,55,0.95) 0%,
+        rgba(35,37,45,0.96) 15%,
+        rgba(28,30,38,0.97) 50%,
+        rgba(20,22,30,0.96) 85%,
+        rgba(14,16,24,0.95) 100%
+      ),
+      repeating-linear-gradient(90deg,
+        transparent 0px,
+        rgba(255,255,255,0.006) 1px,
+        transparent 2px
+      ) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.5) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 2px 8px rgba(0,0,0,0.5) !important;
+    min-height: 42px !important;
+  }
+
+  /* --- Annunciator strip below header --- */
+  [class*="header"]::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    bottom: -14px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 14px !important;
+    background:
+      linear-gradient(180deg,
+        rgba(18,20,26,0.98) 0%,
+        rgba(12,14,20,0.98) 100%
+      ) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.4) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02) !important;
+    z-index: 50 !important;
+  }
+
+  /* --- Panel surface with rivets --- */
+  [class*="Card"],
+  .hermes-card {
+    position: relative !important;
+    background:
+      linear-gradient(165deg,
+        rgba(38,40,48,0.95) 0%,
+        rgba(26,28,36,0.97) 40%,
+        rgba(16,18,26,0.98) 100%
+      ) !important;
+    border: none !important;
+    border-radius: 0.15rem !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.04),
+      inset 0 0 20px rgba(0,0,0,0.25),
+      0 1px 0 rgba(255,255,255,0.02),
+      0 2px 4px rgba(0,0,0,0.3),
+      0 4px 12px rgba(0,0,0,0.2) !important;
+  }
+
+  /* Screws at corners */
+  [class*="Card"]::before,
+  .hermes-card::before,
+  [class*="Card"]::after,
+  .hermes-card::after {
+    content: "" !important;
+    position: absolute !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background:
+      radial-gradient(circle at 35% 35%, rgba(255,255,255,0.25), rgba(70,73,82,0.85) 45%, rgba(38,40,48,0.95) 100%) !important;
+    box-shadow:
+      inset 0 1px 1px rgba(0,0,0,0.35),
+      0 1px 0 rgba(255,255,255,0.04) !important;
+    z-index: 10 !important;
+    pointer-events: none !important;
+  }
+
+  [class*="Card"]::before,
+  .hermes-card::before { top: 4px !important; left: 4px !important; }
+  [class*="Card"]::after,
+  .hermes-card::after { top: 4px !important; right: 4px !important; }
+
+  /* --- Buttons as physical switches --- */
+  button[class*="Button"],
+  [role="button"] {
+    font-family: "Saira", sans-serif !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+    font-size: 0.65rem !important;
+    border-radius: 0.1rem !important;
+    background:
+      linear-gradient(180deg,
+        rgba(48,50,58,0.92) 0%,
+        rgba(34,36,44,0.95) 40%,
+        rgba(24,26,34,0.96) 100%
+      ) !important;
+    border: none !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      inset 0 -1px 0 rgba(0,0,0,0.25),
+      0 1px 2px rgba(0,0,0,0.25),
+      0 2px 3px rgba(0,0,0,0.15) !important;
+    color: rgba(176,166,146,0.75) !important;
+    transition: all 0.06s ease !important;
+  }
+
+  button[class*="Button"]:active {
+    background:
+      linear-gradient(180deg,
+        rgba(24,26,34,0.96) 0%,
+        rgba(30,32,40,0.94) 100%
+      ) !important;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.35),
+      0 1px 0 rgba(255,255,255,0.02) !important;
+    transform: translateY(1px) !important;
+  }
+
+  button[class*="primary"] {
+    background:
+      linear-gradient(180deg,
+        rgba(185,155,65,0.88) 0%,
+        rgba(155,128,52,0.9) 40%,
+        rgba(125,102,42,0.92) 100%
+      ) !important;
+    color: #06080c !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      0 0 10px rgba(185,155,65,0.15),
+      0 1px 2px rgba(0,0,0,0.25) !important;
+  }
+
+  /* --- Tabs as rocker switches --- */
+  [role="tablist"] {
+    gap: 0.1rem !important;
+    padding: 0.2rem !important;
+    background: rgba(12,14,20,0.5) !important;
+    border-radius: 0.15rem !important;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3) !important;
+  }
+
+  [role="tablist"] button {
+    font-family: "Saira", sans-serif !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    font-size: 0.6rem !important;
+    font-weight: 600 !important;
+    padding: 0.3rem 0.55rem !important;
+    border-radius: 0.08rem !important;
+    background: transparent !important;
+    border: none !important;
+    color: rgba(130,125,110,0.5) !important;
+    box-shadow: none !important;
+  }
+
+  [role="tablist"] button[aria-selected="true"] {
+    background:
+      linear-gradient(180deg,
+        rgba(42,44,52,0.88) 0%,
+        rgba(30,32,40,0.92) 100%
+      ) !important;
+    color: #b89840 !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.05),
+      0 1px 2px rgba(0,0,0,0.2) !important;
+    text-shadow: 0 0 5px rgba(184,152,64,0.25) !important;
+  }
+
+  /* --- Inputs --- */
+  input, textarea, select, [class*="Input"] {
+    font-family: "Share Tech Mono", monospace !important;
+    font-size: 0.72rem !important;
+    background:
+      linear-gradient(180deg,
+        rgba(14,16,22,0.93) 0%,
+        rgba(10,12,18,0.95) 100%
+      ) !important;
+    border: 1px solid rgba(90,85,72,0.12) !important;
+    border-radius: 0.08rem !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.02) !important;
+    color: rgba(176,166,146,0.85) !important;
+  }
+
+  /* --- Tables --- */
+  table, [class*="Table"] {
+    font-family: "Share Tech Mono", monospace !important;
+    font-size: 0.72rem !important;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(90,85,72,0.05) !important;
+  }
+
+  tbody tr:nth-child(even) {
+    background: rgba(160,150,130,0.015) !important;
+  }
+
+  /* --- Scrollbar --- */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track {
+    background: rgba(10,12,18,0.6);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(48,50,58,0.88), rgba(32,34,42,0.9));
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  /* --- Badges --- */
+  [class*="Badge"] {
+    font-family: "Share Tech Mono", monospace !important;
+    font-size: 0.55rem !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    border-radius: 0.08rem !important;
+    padding: 0.1rem 0.3rem !important;
+  }
+
+  /* --- Progress --- */
+  progress, [class*="Progress"] {
+    height: 6px !important;
+    background: rgba(10,12,18,0.8) !important;
+    border-radius: 3px !important;
+    border: 1px solid rgba(0,0,0,0.3) !important;
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.25) !important;
+  }
+  progress::-webkit-progress-value {
+    background: linear-gradient(180deg, rgba(195,165,70,0.85), rgba(165,135,55,0.9)) !important;
+    border-radius: 2px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 5px rgba(165,135,55,0.2) !important;
+  }
+
+  /* --- Cockpit sidebar --- */
+  :root[data-layout-variant="cockpit"] aside[class*="sidebar"],
+  :root[data-layout-variant="cockpit"] [class*="Sidebar"] {
+    background:
+      linear-gradient(180deg,
+        rgba(18,20,28,0.98) 0%,
+        rgba(12,14,20,0.98) 100%
+      ) !important;
+    border-right: 1px solid rgba(0,0,0,0.35) !important;
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.015), 2px 0 8px rgba(0,0,0,0.2) !important;
+  }
+
+  /* --- Glass scratch overlay --- */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    background:
+      repeating-linear-gradient(75deg, transparent 0px, transparent 50px, rgba(255,255,255,0.25) 51px, transparent 52px, transparent 100px, rgba(255,255,255,0.12) 101px, transparent 102px),
+      repeating-linear-gradient(-12deg, transparent 0px, transparent 150px, rgba(255,255,255,0.18) 151px, transparent 152px);
+    mix-blend-mode: overlay;
+  }
+
+  /* --- Specular reflection --- */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    background:
+      radial-gradient(ellipse at 25% 12%, rgba(255,255,255,0.02) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 85%, rgba(0,0,0,0.12) 0%, transparent 50%);
+    mix-blend-mode: overlay;
+  }
+
+  /* --- Card titles --- */
+  [class*="CardTitle"] {
+    font-family: "Saira", sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    font-size: 0.65rem !important;
+    color: rgba(160,150,130,0.45) !important;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.35) !important;
+  }
+
+  /* --- Links --- */
+  a:not([role="tab"]) {
+    color: #a88835 !important;
+    text-decoration-color: rgba(168,136,53,0.22) !important;
+  }
+  a:not([role="tab"]):hover {
+    color: #b89840 !important;
+    text-decoration-color: rgba(184,152,64,0.4) !important;
+  }
+
+  /* --- Separator lines as panel seams --- */
+  hr, [class*="Separator"] {
+    background: linear-gradient(90deg, transparent, rgba(90,85,72,0.1), transparent) !important;
+    height: 1px !important;
+    border: none !important;
+  }

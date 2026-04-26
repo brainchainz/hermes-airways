@@ -1,0 +1,598 @@
+/* ============================================================
+   HERMES AIRWAYS — Physical Cockpit Instrument Panel
+   ============================================================ */
+
+/* --- Cockpit panel background texture --- */
+.ha-cockpit {
+  min-height: 100vh;
+  background:
+    /* Top-to-bottom panel gradient */
+    linear-gradient(180deg,
+      rgba(14,16,22,0.98) 0%,
+      rgba(12,14,20,0.99) 30%,
+      rgba(10,12,18,0.99) 70%,
+      rgba(8,10,16,0.98) 100%
+    );
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Panel seams — horizontal divisions */
+.ha-cockpit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  background:
+    /* Horizontal seam line */
+    linear-gradient(180deg, transparent 49.8%, rgba(0,0,0,0.3) 50%, rgba(255,255,255,0.015) 50.2%, transparent 50.5%),
+    /* Vertical seam line */
+    linear-gradient(90deg, transparent 49.8%, rgba(0,0,0,0.25) 50%, rgba(255,255,255,0.01) 50.2%, transparent 50.5%);
+  background-size: 100% 45%, 33.33% 100%;
+  opacity: 0.5;
+}
+
+/* --- Top glare shield bar --- */
+.ha-glare-shield {
+  background:
+    linear-gradient(180deg,
+      rgba(38,40,48,0.95) 0%,
+      rgba(28,30,38,0.96) 50%,
+      rgba(20,22,30,0.95) 100%
+    ),
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      rgba(255,255,255,0.004) 1px,
+      transparent 2px
+    );
+  border-bottom: 1px solid rgba(0,0,0,0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 2px 8px rgba(0,0,0,0.4);
+  padding: 0.4rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Rivets on glare shield */
+.ha-glare-shield .ha-rivet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.2), rgba(60,62,70,0.8) 50%, rgba(30,32,40,0.9) 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+/* --- Annunciator panel (warning lights row) --- */
+.ha-annunciator-row {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem 0.4rem;
+  background:
+    linear-gradient(180deg,
+      rgba(16,18,24,0.95) 0%,
+      rgba(10,12,18,0.97) 100%
+    );
+  border-bottom: 1px solid rgba(0,0,0,0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+
+.ha-annunciator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.15rem 0.35rem;
+  min-width: 52px;
+}
+
+.ha-annunciator-lamp {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(40,42,50,0.9);
+  border: 1px solid rgba(0,0,0,0.4);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.ha-annunciator-lamp.on-red {
+  background: #b03030;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.15),
+    0 0 10px rgba(176,48,48,0.4),
+    0 0 20px rgba(176,48,48,0.15);
+}
+
+.ha-annunciator-lamp.on-amber {
+  background: #a88028;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.12),
+    0 0 8px rgba(168,128,40,0.3),
+    0 0 16px rgba(168,128,40,0.1);
+}
+
+.ha-annunciator-lamp.on-green {
+  background: #387848;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.1),
+    0 0 8px rgba(56,120,72,0.25);
+}
+
+.ha-annunciator-label {
+  font-family: "Saira", sans-serif;
+  font-size: 0.45rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(140,135,120,0.35);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* --- Main instrument panel --- */
+.ha-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.5rem;
+  gap: 0.4rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* --- 6-pack row layout --- */
+.ha-sixpack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background:
+    linear-gradient(165deg,
+      rgba(28,30,38,0.9) 0%,
+      rgba(18,20,28,0.95) 50%,
+      rgba(12,14,22,0.98) 100%
+    );
+  border-radius: 0.2rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.03),
+    inset 0 0 0 1px rgba(0,0,0,0.4),
+    0 2px 6px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Panel screws */
+.ha-sixpack::before,
+.ha-sixpack::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.2), rgba(65,68,76,0.8) 45%, rgba(35,38,46,0.9) 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.ha-sixpack::before { top: 5px; left: 5px; }
+.ha-sixpack::after { top: 5px; right: 5px; }
+
+/* --- Physical instrument cutout --- */
+.ha-instrument {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.25rem 0.25rem;
+  background:
+    linear-gradient(165deg,
+      rgba(32,34,42,0.92) 0%,
+      rgba(20,22,30,0.96) 50%,
+      rgba(14,16,24,0.98) 100%
+    );
+  border-radius: 0.15rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.03),
+    inset 0 0 0 1px rgba(0,0,0,0.35),
+    0 1px 3px rgba(0,0,0,0.25);
+}
+
+.ha-instrument::before,
+.ha-instrument::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.2), rgba(60,62,70,0.8) 45%, rgba(30,32,40,0.9) 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.ha-instrument::before { top: 4px; left: 4px; }
+.ha-instrument::after { top: 4px; right: 4px; }
+
+.ha-instrument-label {
+  font-family: "Saira", sans-serif;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(150,142,126,0.35);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+/* --- Round gauge with physical bezel --- */
+.ha-gauge-wrap {
+  position: relative;
+}
+
+.ha-gauge-canvas {
+  display: block;
+}
+
+/* --- Window instrument --- */
+.ha-window-instrument {
+  grid-column: span 1;
+}
+
+.ha-window-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.ha-window-canvas {
+  border-radius: 50% / 12%;
+  background: #4a8ec8;
+}
+
+/* --- Bottom row: switches + yoke --- */
+.ha-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  min-height: 100px;
+}
+
+.ha-switch-panel,
+.ha-yoke-area,
+.ha-throttle-panel {
+  background:
+    linear-gradient(165deg,
+      rgba(26,28,36,0.92) 0%,
+      rgba(16,18,26,0.96) 100%
+    );
+  border-radius: 0.15rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.02),
+    inset 0 0 0 1px rgba(0,0,0,0.35),
+    0 1px 3px rgba(0,0,0,0.25);
+  padding: 0.4rem;
+  position: relative;
+}
+
+.ha-switch-panel::before,
+.ha-yoke-area::before,
+.ha-throttle-panel::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.18), rgba(55,58,66,0.75) 45%, rgba(28,30,38,0.85) 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.ha-switch-panel::after,
+.ha-yoke-area::after,
+.ha-throttle-panel::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.18), rgba(55,58,66,0.75) 45%, rgba(28,30,38,0.85) 100%);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+/* Toggle switches */
+.ha-switch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+}
+
+.ha-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ha-toggle-track {
+  position: relative;
+  width: 28px;
+  height: 14px;
+  background:
+    linear-gradient(180deg,
+      rgba(10,12,18,0.95) 0%,
+      rgba(16,18,24,0.97) 100%
+    );
+  border-radius: 7px;
+  border: 1px solid rgba(0,0,0,0.4);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ha-toggle-track.on {
+  background:
+    linear-gradient(180deg,
+      rgba(168,136,53,0.25) 0%,
+      rgba(140,115,45,0.2) 100%
+    );
+}
+
+.ha-toggle-knob {
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg,
+      rgba(55,58,66,0.9) 0%,
+      rgba(35,38,46,0.92) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 1px 2px rgba(0,0,0,0.3);
+  transition: transform 0.12s ease;
+}
+
+.ha-toggle-track.on .ha-toggle-knob {
+  transform: translateX(14px);
+  background:
+    linear-gradient(180deg,
+      rgba(195,165,70,0.85) 0%,
+      rgba(165,135,55,0.9) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 0 5px rgba(185,155,65,0.3);
+}
+
+.ha-toggle-label {
+  font-family: "Saira", sans-serif;
+  font-size: 0.42rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(140,135,120,0.3);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* Yoke */
+.ha-yoke-svg {
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Throttle levers */
+.ha-throttle-track {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  height: 100%;
+}
+
+.ha-lever {
+  position: relative;
+  width: 16px;
+  height: 70px;
+  background:
+    linear-gradient(90deg,
+      rgba(10,12,18,0.95) 0%,
+      rgba(18,20,26,0.97) 30%,
+      rgba(14,16,22,0.95) 70%,
+      rgba(10,12,18,0.95) 100%
+    );
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.ha-lever-handle {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 18px;
+  background:
+    linear-gradient(180deg,
+      rgba(55,58,66,0.9) 0%,
+      rgba(38,40,48,0.92) 50%,
+      rgba(28,30,38,0.9) 100%
+    );
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 2px 4px rgba(0,0,0,0.3);
+  transition: bottom 0.3s ease;
+}
+
+.ha-lever-label {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Saira", sans-serif;
+  font-size: 0.4rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(140,135,120,0.3);
+  white-space: nowrap;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* --- Header crest --- */
+.ha-crest {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ha-crest-badge {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg,
+      rgba(168,136,53,0.12) 0%,
+      rgba(168,136,53,0.04) 100%
+    );
+  border: 1.5px solid rgba(168,136,53,0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 1px 2px rgba(0,0,0,0.2);
+}
+
+.ha-crest-badge svg {
+  width: 14px;
+  height: 14px;
+  stroke: #a88835;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.ha-crest-title {
+  font-family: "Saira", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(195,185,165,0.8);
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(195,185,165,0.06);
+}
+
+.ha-crest-sub {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(168,136,53,0.4);
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* --- Footer --- */
+.ha-footer {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: rgba(140,135,120,0.25);
+}
+
+/* --- Sidebar compact --- */
+.ha-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.4rem 0.35rem;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.6rem;
+}
+
+.ha-sidebar-header {
+  font-family: "Saira", sans-serif;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(140,135,120,0.25);
+  text-align: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.25);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.015);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+.ha-sidebar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.01);
+}
+
+.ha-sidebar-key {
+  font-family: "Saira", sans-serif;
+  font-size: 0.45rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(140,135,120,0.3);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+.ha-sidebar-val {
+  color: rgba(175,165,145,0.55);
+  font-size: 0.58rem;
+}
+
+.ha-sidebar-val.online {
+  color: #387848;
+  text-shadow: 0 0 3px rgba(56,120,72,0.2);
+}
+
+.ha-sidebar-val.busy {
+  color: #886020;
+  text-shadow: 0 0 3px rgba(136,96,32,0.15);
+}
+
+/* --- Seam/divider --- */
+.ha-seam {
+  height: 1px;
+  margin: 0.2rem 0;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.2), transparent);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.01);
+}
